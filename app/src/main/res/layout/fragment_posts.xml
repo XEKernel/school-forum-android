@@ -64,6 +64,24 @@
 
                     </LinearLayout>
 
+                    <!-- 扫一扫按钮 -->
+                    <FrameLayout
+                        android:id="@+id/btnScan"
+                        android:layout_width="@dimen/spacing_4xl"
+                        android:layout_height="@dimen/spacing_4xl"
+                        android:layout_marginEnd="@dimen/spacing_sm"
+                        android:background="@drawable/ripple_circle">
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_md"
+                            android:layout_height="@dimen/icon_md"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_scan"
+                            app:tint="@color/white"
+                            android:contentDescription="扫一扫" />
+
+                    </FrameLayout>
+
                     <!-- 私信按钮 -->
                     <FrameLayout
                         android:id="@+id/btnMessages"

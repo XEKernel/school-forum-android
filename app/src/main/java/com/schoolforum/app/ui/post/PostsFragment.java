@@ -180,6 +180,13 @@ public class PostsFragment extends Fragment implements PostsAdapter.OnPostClickL
                 startActivity(new Intent(getActivity(), com.schoolforum.app.ui.chat.ConversationsActivity.class));
             }
         });
+
+        // 扫一扫按钮点击
+        view.findViewById(R.id.btnScan).setOnClickListener(v -> {
+            if (getActivity() != null) {
+                startActivity(new Intent(getActivity(), com.schoolforum.app.ui.scan.ScanActivity.class));
+            }
+        });
         tvMessageBadge = view.findViewById(R.id.tvMessageBadge);
 
         // 通知按钮点击

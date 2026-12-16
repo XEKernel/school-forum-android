@@ -75,6 +75,16 @@ public class ScanActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_scan);
 
+        // 调试构建：支持通过 Intent extras 直接传入扫码内容（模拟器/无摄像头环境测试用）
+        // release 包 BuildConfig.DEBUG=false，不会进入该分支
+        if (BuildConfig.DEBUG && getIntent() != null && getIntent().hasExtra("simulate_qr")) {
+            String simulated = getIntent().getStringExtra("simulate_qr");
+            if (simulated != null && !simulated.isEmpty()) {
+                handleScanResult(simulated);
+                return;
+            }
+        }
+
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 != PackageManager.PERMISSION_GRANTED) {
             cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
